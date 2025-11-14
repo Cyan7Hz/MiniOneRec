@@ -16,7 +16,7 @@ import random
 import json
 import copy
 import ast
-import wandb
+import swanlab
 
 logging.getLogger().setLevel(logging.INFO)
 
@@ -381,7 +381,7 @@ def evaluate_games(model, test_data, device, topk, save_logits=False, eval_type=
         if eval_type == "test":
             str1 += 'hr@{}\tndcg@{}\t'.format(topk[i], topk[i])
             str2 += '{:.6f}\t{:.6f}\t'.format(hr_list[i], ndcg_list[i])
-            wandb.log({
+            swanlab.log({
             f'Recall@{topk[i]}': hr_list[i],
             f'NDCG@{topk[i]}': ndcg_list[i]
             })
@@ -392,7 +392,7 @@ def evaluate_games(model, test_data, device, topk, save_logits=False, eval_type=
     if eval_type == "test":
         metrics_dict = {f'HR@{topk[i]}': hr_list[i] for i in range(len(topk))}
         metrics_dict.update({f'NDCG@{topk[i]}': ndcg_list[i] for i in range(len(topk))})
-        wandb.log(metrics_dict)
+        swanlab.log(metrics_dict)
 
 
     return ndcg_last, hr_list, ndcg_list
@@ -427,7 +427,7 @@ class RecDataset(Dataset):
 
 def main(topk, data_file_train, data_file_test, data_file_valid):
     if not args.debug:
-        run = wandb.init(
+        run = swanlab.init(
             project="Rec",
             name=(
                 f"{args.data}_{args.model}_emb{args.hidden_factor}_bs{args.batch_size}_lr{args.lr}_decay{args.l2_decay}_seed{args.seed}_loss_{args.loss_type}_dropout{args.dropout_rate}"
@@ -441,9 +441,9 @@ def main(topk, data_file_train, data_file_test, data_file_valid):
                 "loss_type": args.loss_type,
             },
         )
-        wandb.run.name = run.name
+        swanlab.run.name = run.name
     else:
-        os.environ["WANDB_DISABLED"] = "true"
+        os.environ["swanlab_DISABLED"] = "true"
 
 
 

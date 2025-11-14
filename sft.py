@@ -30,6 +30,13 @@ from datasets import Dataset as HFDataset
 from torch.utils.data import ConcatDataset
 
 
+
+import warnings
+from pydantic._internal._generate_schema import UnsupportedFieldAttributeWarning
+warnings.filterwarnings("ignore", category=UnsupportedFieldAttributeWarning)
+
+
+
 class TokenExtender:
     def __init__(self, data_path, dataset, index_file=".index.json"):
         self.data_path = data_path
@@ -108,9 +115,9 @@ def train(
     # llm hyperparams
     group_by_length: bool = False,  # faster, but produces an odd training loss curve
     freeze_LLM: bool = False,  # freeze LLM parameters, only train new token embeddings
-    # wandb params
-    wandb_project: str = "",
-    wandb_run_name: str = "",
+    # swanlab params
+    swanlab_project: str = "",
+    swanlab_run_name: str = "",
     resume_from_checkpoint: str = None,  # either training checkpoint or final adapter
     category: str="",
     train_from_scratch: bool = False,
@@ -118,7 +125,7 @@ def train(
     item_meta_path: str = "",
 ):
     set_seed(seed)
-    os.environ['WANDB_PROJECT'] = wandb_project
+    os.environ['swanlab_PROJECT'] = swanlab_project
     category_dict = {"Industrial_and_Scientific": "industrial and scientific items", "Office_Products": "office products", "Toys_and_Games": "toys and games", "Sports": "sports and outdoors", "Books": "books"}
     print(category)
     category = category_dict[category]
@@ -233,7 +240,7 @@ def train(
         eval_dataset=hf_val_dataset,
         args=transformers.TrainingArguments(
             # deepspeed=deepspeed,
-            run_name=wandb_run_name,
+            run_name=swanlab_run_name,
             per_device_train_batch_size=micro_batch_size,
             per_device_eval_batch_size=micro_batch_size,
             gradient_accumulation_steps=gradient_accumulation_steps,

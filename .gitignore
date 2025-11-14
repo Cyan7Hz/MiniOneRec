@@ -1,0 +1,105 @@
+# 操作系统生成的文件
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Python 相关
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# 虚拟环境
+venv/
+env/
+ENV/
+envs/
+
+# 包管理
+*.egg
+*.egg-info/
+dist/
+build/
+*.whl
+
+# IDE 相关
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# 数据相关
+*.npy
+*.pkl
+*.h5
+*.csv
+*.json
+
+# 大型数据文件夹
+data/Amazon/test/
+data/Amazon/train/
+data/Amazon/valid/
+data/Amazon/index/
+
+# 模型文件夹
+qwen2.5-3b-instruct/
+qwen2.5-1.5b-instruct/
+qwen2.5-0.5b-instruct/
+results/
+output/
+wandb/
+
+# 日志文件
+*.log
+logs/
+
+# 临时文件
+*.tmp
+*.temp
+.cache/
+
+# 配置文件
+config/*.yaml
+
+# 脚本输出
+*.out
+*.err
+
+# GPU 相关
+*.cu
+*.cubin
+
+# 分布式训练
+*.rank
+*.world_size
+
+# 评估结果
+eval_results/
+
+# RL 相关
+rl_results/
+
+# 合并结果
+merged_models/
+
+# 其他
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# 文件锁
+*.lock
+.locks/
+
+# 不完整的下载文件
+*.incomplete

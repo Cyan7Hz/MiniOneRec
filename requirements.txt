@@ -3,7 +3,7 @@ torch==2.6.0
 torchaudio==2.6.0
 torcheval==0.0.7
 torchmetrics==1.0.3
-torchrec==0.6.0+cu118
+torchrec==0.6.0
 torchsnapshot==0.1.0
 torchvision==0.21.0
 aiofiles==24.1.0
@@ -25,7 +25,7 @@ dill==0.4.0
 distro==1.9.0
 einops==0.8.0
 executing==2.0.1
-fbgemm_gpu==0.8.0+cu118
+fbgemm_gpu==0.8.0
 filelock==3.13.1
 fire==0.7.1
 flatbuffers==1.12
@@ -109,7 +109,8 @@ PyYAML==6.0.1
 regex==2025.9.18
 requests==2.32.3
 safetensors==0.6.2
-scikit-build==0.18.0
+scikit-build==0.18.
+scikit-learn==1.7.2
 scipy==1.14.0
 sentry-sdk==2.42.0
 setuptools-git-versioning==2.0.0
@@ -131,7 +132,7 @@ typing-inspection==0.4.2
 typing_extensions==4.15.0
 tzdata==2024.1
 urllib3==2.5.0
-wandb==0.22.2
+swanlab==0.22.2
 wcwidth==0.2.13
 xxhash==3.6.0
 yarl==1.9.4

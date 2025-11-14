@@ -15,7 +15,7 @@ import math
 import json
 from sklearn.metrics import ndcg_score
 
-os.environ['WANDB_MODE'] = 'disabled'
+os.environ['swanlab_MODE'] = 'disabled'
 
 def set_seed(seed):
     random.seed(seed)
@@ -36,9 +36,9 @@ def train(
     info_file: str = "",
     category: str = "",
     
-    # wandb params
-    wandb_project: str = "",
-    wandb_run_name: str = "",
+    # swanlab params
+    swanlab_project: str = "MOR",
+    swanlab_run_name: str = "",
     
     # training hyperparams
     output_dir: str = "",
@@ -66,6 +66,7 @@ def train(
     item_meta_path: str = "",
     dapo: bool = False,
     gspo: bool = False,
+    use_vllm: bool = False,
 ):
     torch.backends.cuda.enable_flash_sdp(False)  
     torch.backends.cuda.enable_mem_efficient_sdp(False)
@@ -257,8 +258,8 @@ def train(
     elif reward_type == "sasrec":
         reward_fun = cf_reward
     
-    os.environ['WANDB_PROJECT'] = wandb_project
-    os.environ["WANDB_MODE"] = "offline"
+    os.environ['swanlab_PROJECT'] = swanlab_project
+    os.environ["swanlab_MODE"] = "offline"
 
     training_args = GRPOConfig(output_dir=output_dir,
                                 save_steps=0.1,
@@ -282,8 +283,8 @@ def train(
                                 optim="paged_adamw_32bit",
                                 lr_scheduler_type="cosine", 
                                 save_strategy="steps",
-                                report_to="wandb",
-                                run_name=wandb_run_name,
+                                report_to="swanlab",
+                                run_name=swanlab_run_name,
                             )
     trainer = ReReTrainer(
         model=model_path,

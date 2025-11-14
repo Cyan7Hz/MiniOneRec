@@ -37,7 +37,7 @@ from transformers import (
     PreTrainedTokenizerBase,
     Trainer,
     TrainerCallback,
-    is_wandb_available,
+    is_swanlab_available,
 )
 from transformers.integrations.deepspeed import is_deepspeed_zero3_enabled
 from transformers.utils import is_peft_available
@@ -52,7 +52,7 @@ from trl.trainer.utils import generate_model_card, get_comet_experiment_url, pad
 import random
 
 from transformers import (
-        is_wandb_available, 
+        is_swanlab_available, 
         AutoTokenizer, 
         AutoModelForCausalLM,
         TemperatureLogitsWarper, 
@@ -70,8 +70,8 @@ if is_peft_available():
 # if is_vllm_available():
     # from vllm import LLM, SamplingParams
 
-if is_wandb_available():
-    import wandb
+if is_swanlab_available():
+    import swanlab
 # What we call a reward function is a callable that takes a list of prompts and completions and returns a list of
 # rewards. When it's a string, it's a model ID, so it's loaded as a pretrained model.
 RewardFunc = Union[str, PreTrainedModel, Callable[[list, list], list[float]]]
@@ -998,7 +998,7 @@ class ReReTrainer(Trainer):
         if (
             self.log_completions
             and self.state.global_step % self.args.logging_steps == 0
-            and "wandb" in self.args.report_to
+            and "swanlab" in self.args.report_to
         ):
             import pandas as pd
 
@@ -1011,8 +1011,8 @@ class ReReTrainer(Trainer):
             }
             df = pd.DataFrame(table)
 
-            if wandb.run is not None and self.accelerator.is_main_process:
-                wandb.log({"completions": wandb.Table(dataframe=df)})
+            if swanlab.run is not None and self.accelerator.is_main_process:
+                swanlab.log({"completions": swanlab.Table(dataframe=df)})
 
         return {
             "prompt_ids": prompt_ids,
@@ -1137,7 +1137,7 @@ class ReReTrainer(Trainer):
             hub_model_id=self.hub_model_id,
             dataset_name=dataset_name,
             tags=tags,
-            wandb_url=wandb.run.get_url() if is_wandb_available() and wandb.run is not None else None,
+            swanlab_url=swanlab.run.get_url() if is_swanlab_available() and swanlab.run is not None else None,
             comet_url=get_comet_experiment_url(),
             trainer_name="GRPO",
             trainer_citation=citation,
